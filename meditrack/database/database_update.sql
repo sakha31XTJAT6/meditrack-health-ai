@@ -1,0 +1,8 @@
+USE meditrack;
+CREATE TABLE entri (
+  id INT AUTO_INCREMENT PRIMARY KEY, user_id INT NOT NULL, nama VARCHAR(100) NOT NULL,
+  isi TEXT NOT NULL, dibuat DATETIME NOT NULL, INDEX (user_id, dibuat),
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+ALTER TABLE catatan ADD entri_id INT NULL, ADD FOREIGN KEY (entri_id) REFERENCES entri(id) ON DELETE CASCADE;
+ALTER TABLE aktivitas ADD entri_id INT NULL, ADD FOREIGN KEY (entri_id) REFERENCES entri(id) ON DELETE CASCADE;

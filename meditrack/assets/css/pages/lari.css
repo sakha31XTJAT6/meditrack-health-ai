@@ -1,0 +1,9 @@
+.rekam{max-width:440px;margin:0 auto;padding:1rem 1rem 7rem;text-align:center;color:#E2E8F0}
+.rekam [hidden]{display:none!important}.rekam p{font-size:12.5px;color:#94A3B8}
+.rekam span{display:block;font-size:12px;color:#94A3B8}.rekam b{color:#fff;font-variant-numeric:tabular-nums}
+.jarak b{font-size:4.5rem;line-height:1.1}.dua{display:flex;margin:.75rem 0}.dua>div{flex:1}.dua b{font-size:1.6rem}
+#rute{width:100%;border-radius:16px;background:#111A2B}
+.aksi{display:flex;gap:.6rem;margin:.9rem 0}
+.rekam button,.pilih{flex:1;display:block;padding:.9rem;border:0;border-radius:14px;background:#5EEAD4;color:#0F172A;font:600 15px Inter,sans-serif;cursor:pointer}
+.rekam button.gelap,.pilih{background:#1E293B;color:#fff}.rekam button:disabled{opacity:.5}
+.rekam h2{font-size:15px;color:#fff}#kartu{width:min(100%,300px);margin-top:.8rem;border-radius:18px}

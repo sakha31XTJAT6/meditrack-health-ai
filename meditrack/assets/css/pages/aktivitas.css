@@ -1,0 +1,364 @@
+
+        /* ===== STRAVA-STYLE FEED ===== */
+        .feed-card { overflow: hidden; }
+        .feed-head { display: flex; align-items: center; gap: .75rem; padding: 1rem 1.15rem .5rem; }
+        .feed-avatar {
+            width: 38px; height: 38px; border-radius: 50%;
+            background: linear-gradient(135deg,#2dd4bf,#6366f1);
+            color: #0F172A; font-weight: 700; font-size: 13px;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+        }
+        .feed-user { flex: 1; min-width: 0; }
+        .feed-user strong { display: block; font-size: 13px; color: #fff; }
+        .feed-user span { font-size: 11px; color: #64748B; }
+        .feed-type-badge {
+            padding: .25rem .55rem; border-radius: 99px;
+            font-size: 10px; font-weight: 600;
+            background: rgba(94,234,212,.12); color: #5EEAD4;
+            border: 1px solid rgba(94,234,212,.22);
+        }
+        .feed-title { padding: .25rem 1.15rem .15rem; margin: 0; font-size: 15px; font-weight: 600; color: #fff; }
+        .feed-location { padding: 0 1.15rem .6rem; margin: 0; font-size: 11px; color: #64748B; display: flex; align-items: center; gap: .3rem; }
+        .feed-stats {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: .5rem; padding: .25rem 1.15rem .75rem;
+        }
+        .feed-stat {
+            background: rgba(0,0,0,.18); border: 1px solid rgba(255,255,255,.04);
+            border-radius: 14px; padding: .6rem .7rem;
+        }
+        .feed-stat span { display: block; font-size: 10px; color: #64748B; text-transform: uppercase; letter-spacing: .04em; }
+        .feed-stat strong { display: block; font-size: 14px; color: #fff; margin-top: 2px; font-weight: 600; }
+
+        /* Peta rute */
+        .feed-map {
+            margin: 0 1.15rem .75rem; height: 170px;
+            border-radius: 18px; overflow: hidden;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(45,212,191,.14), transparent 55%),
+                radial-gradient(circle at 80% 80%, rgba(99,102,241,.14), transparent 55%),
+                #0A1220;
+            border: 1px solid rgba(255,255,255,.07);
+            position: relative;
+        }
+        .feed-map svg { width: 100%; height: 100%; display: block; }
+        .map-label {
+            position: absolute;
+            left: 10px; bottom: 10px;
+            padding: .25rem .5rem;
+            border-radius: 8px;
+            background: rgba(7,11,20,.75);
+            border: 1px solid rgba(255,255,255,.08);
+            font-size: 9px;
+            color: #CBD5E1;
+            display: flex; align-items: center; gap: .3rem;
+        }
+
+        .feed-actions {
+            display: flex; align-items: center; gap: .75rem;
+            padding: .65rem 1.15rem 1rem; border-top: 1px solid rgba(255,255,255,.05);
+        }
+        .feed-action {
+            display: flex; align-items: center; gap: .35rem;
+            background: none; border: none; color: #94A3B8;
+            font-size: 11px; font-weight: 500; padding: .35rem .55rem;
+            border-radius: 10px; transition: background .2s, color .2s;
+        }
+        .feed-action:hover { background: rgba(255,255,255,.05); color: #5EEAD4; }
+        .feed-action.active { color: #5EEAD4; }
+        .feed-action i { width: 15px; height: 15px; }
+
+        .share-btn {
+            margin-left: auto;
+            display: inline-flex; align-items: center; gap: .35rem;
+            padding: .4rem .7rem; border-radius: 10px;
+            background: rgba(94,234,212,.12);
+            border: 1px solid rgba(94,234,212,.25);
+            color: #5EEAD4;
+            font-size: 11px; font-weight: 600;
+            cursor: pointer;
+        }
+        .share-btn:hover { background: rgba(94,234,212,.2); }
+
+        /* Filter tabs */
+        .filter-tabs {
+            display: flex; gap: .5rem; overflow-x: auto;
+            scrollbar-width: none; padding-bottom: .25rem;
+        }
+        .filter-tabs::-webkit-scrollbar { display: none; }
+        .filter-tab {
+            flex-shrink: 0; padding: .45rem .9rem; border-radius: 99px;
+            font-size: 11px; font-weight: 600; color: #94A3B8;
+            background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.07);
+            text-decoration: none; transition: all .2s;
+        }
+        .filter-tab.active { background: rgba(94,234,212,.14); color: #5EEAD4; border-color: rgba(94,234,212,.3); }
+
+        /* Weekly summary chart */
+        .weekly-chart { display: flex; align-items: flex-end; gap: .4rem; height: 80px; margin-top: .75rem; }
+        .weekly-bar { flex: 1; display: flex; flex-direction: column; align-items: center; gap: .3rem; height: 100%; justify-content: flex-end; }
+        .weekly-bar-track { width: 100%; max-width: 22px; height: 100%; background: rgba(255,255,255,.06); border-radius: 99px; position: relative; overflow: hidden; display: flex; align-items: flex-end; }
+        .weekly-bar-fill { width: 100%; background: linear-gradient(180deg, #5EEAD4, #14B8A6); border-radius: 99px; }
+        .weekly-bar span { font-size: 9px; color: #64748B; }
+
+        /* Promo banner */
+        .promo-banner {
+            padding: 1.15rem;
+            display: flex; align-items: center; gap: .9rem;
+            margin-top: 1.25rem;
+        }
+        .promo-icon {
+            width: 40px; height: 40px; border-radius: 14px;
+            background: rgba(45,212,191,.15);
+            border: 1px solid rgba(94,234,212,.3);
+            color: #5EEAD4;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+        }
+        .promo-text strong { display: block; font-size: 12.5px; color: #fff; }
+        .promo-text span { display: block; font-size: 11px; color: #94A3B8; margin-top: 2px; line-height: 1.5; }
+        .promo-code {
+            margin-top: .4rem;
+            display: inline-block;
+            padding: .2rem .5rem;
+            border-radius: 8px;
+            background: rgba(0,0,0,.25);
+            border: 1px dashed rgba(94,234,212,.35);
+            font-size: 10.5px;
+            font-weight: 700;
+            color: #5EEAD4;
+            letter-spacing: .04em;
+        }
+
+        /* ===== KARTU MULAI LARI (ala Strava) ===== */
+        .run-card {
+            margin-top: 1.25rem;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.25rem;
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 85% 20%, rgba(45,212,191,.22), transparent 45%),
+                radial-gradient(circle at 10% 90%, rgba(99,102,241,.18), transparent 50%),
+                linear-gradient(145deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.02) 100%);
+        }
+        .run-card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            pointer-events: none;
+            border: 1px solid rgba(94,234,212,.18);
+        }
+        .run-card-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            min-width: 0;
+        }
+        .run-card-icon {
+            width: 54px;
+            height: 54px;
+            border-radius: 18px;
+            background: rgba(45,212,191,.16);
+            border: 1px solid rgba(94,234,212,.35);
+            color: #5EEAD4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 10px 24px -8px rgba(45,212,191,.45);
+        }
+        .run-card-title {
+            margin: 0;
+            font-size: 15px;
+            font-weight: 600;
+            color: #fff;
+            letter-spacing: -.01em;
+        }
+        .run-card-sub {
+            margin: .25rem 0 0;
+            font-size: 11.5px;
+            color: #94A3B8;
+            line-height: 1.5;
+        }
+        .run-card-meta {
+            display: flex;
+            gap: .5rem;
+            margin-top: .6rem;
+            flex-wrap: wrap;
+        }
+        .run-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: .3rem;
+            padding: .2rem .55rem;
+            border-radius: 99px;
+            font-size: 9.5px;
+            font-weight: 600;
+            color: #A7F3D0;
+            background: rgba(0,0,0,.22);
+            border: 1px solid rgba(94,234,212,.2);
+        }
+        .run-card-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: .45rem;
+            padding: .7rem 1.1rem;
+            border-radius: 16px;
+            background: #5EEAD4;
+            color: #0F172A;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            flex-shrink: 0;
+            box-shadow: 0 12px 28px -8px rgba(94,234,212,.55);
+            transition: transform .15s ease;
+        }
+        .run-card-cta:hover { transform: translateY(-1px); }
+        .run-card-cta:active { transform: scale(0.97); }
+
+        /* ===== SHARE MODAL ===== */
+        .share-modal-overlay {
+            position: fixed; inset: 0;
+            background: rgba(0,0,0,.6);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            display: none;
+            align-items: center; justify-content: center;
+            z-index: 1000;
+            padding: 1rem;
+        }
+        .share-modal-overlay.open { display: flex; }
+
+        .share-modal {
+            width: 100%;
+            max-width: 420px;
+            background: #0B1220;
+            border: 1px solid rgba(255,255,255,.08);
+            border-radius: 24px;
+            padding: 1.25rem;
+            box-shadow: 0 24px 60px -12px rgba(0,0,0,.7);
+            color: #E2E8F0;
+        }
+        .share-modal-head {
+            display: flex; align-items: center; justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+        .share-modal-head h3 { margin: 0; font-size: 14px; font-weight: 600; color: #fff; }
+        .share-close {
+            width: 30px; height: 30px; border-radius: 10px;
+            background: rgba(255,255,255,.06);
+            border: 1px solid rgba(255,255,255,.08);
+            color: #CBD5E1;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer;
+        }
+
+        .share-preview {
+            border-radius: 18px;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(45,212,191,.18), rgba(99,102,241,.18));
+            border: 1px solid rgba(255,255,255,.08);
+            padding: 1rem;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+        .share-preview .sp-title { font-size: 13px; font-weight: 700; color: #fff; }
+        .share-preview .sp-sub { font-size: 10.5px; color: rgba(226,232,240,.7); margin-top: 2px; }
+        .share-preview .sp-stats { display: flex; gap: 1rem; margin-top: .9rem; }
+        .share-preview .sp-stats div strong { display: block; font-size: 13px; color: #fff; }
+        .share-preview .sp-stats div span { font-size: 9px; color: #94A3B8; text-transform: uppercase; letter-spacing: .04em; }
+        .share-preview .sp-brand {
+            position: absolute; right: 10px; bottom: 10px;
+            font-size: 9px; font-weight: 700; color: #5EEAD4;
+            background: rgba(7,11,20,.7);
+            border: 1px solid rgba(94,234,212,.25);
+            padding: .2rem .45rem;
+            border-radius: 8px;
+        }
+
+        .share-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr);
+            gap: .5rem; margin-bottom: 1rem;
+        }
+        .share-option {
+            display: flex; flex-direction: column; align-items: center; gap: .35rem;
+            padding: .65rem .35rem;
+            border-radius: 14px;
+            background: rgba(255,255,255,.03);
+            border: 1px solid rgba(255,255,255,.06);
+            text-decoration: none;
+            color: #CBD5E1;
+            font-size: 9.5px; font-weight: 500;
+            cursor: pointer;
+            transition: background .2s;
+        }
+        .share-option:hover { background: rgba(255,255,255,.07); }
+        .share-option .so-icon {
+            width: 30px; height: 30px; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            background: rgba(255,255,255,.05);
+            border: 1px solid rgba(255,255,255,.08);
+            color: #5EEAD4;
+        }
+        .share-option .so-icon i { width: 15px; height: 15px; }
+
+        .share-link-box {
+            display: flex; align-items: center; gap: .5rem;
+            padding: .55rem .65rem;
+            border-radius: 12px;
+            background: rgba(0,0,0,.25);
+            border: 1px solid rgba(255,255,255,.08);
+        }
+        .share-link-box input {
+            flex: 1; min-width: 0;
+            background: transparent; border: none; outline: none;
+            color: #CBD5E1; font-size: 10.5px; font-family: inherit;
+        }
+        .share-copy-btn {
+            padding: .35rem .6rem;
+            border-radius: 8px;
+            background: #5EEAD4;
+            border: none;
+            color: #0F172A;
+            font-size: 10px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .share-referral {
+            margin-top: .75rem;
+            padding: .65rem .75rem;
+            border-radius: 14px;
+            background: rgba(94,234,212,.08);
+            border: 1px dashed rgba(94,234,212,.3);
+            font-size: 10.5px;
+            color: #A7F3D0;
+            display: flex; align-items: center; gap: .5rem;
+        }
+        .share-referral strong { color: #fff; }
+
+        @media (max-width: 768px) {
+            .run-card {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 1.15rem;
+                gap: 1rem;
+            }
+            .run-card-icon {
+                width: 46px;
+                height: 46px;
+                border-radius: 15px;
+            }
+            .run-card-title { font-size: 14px; }
+            .run-card-cta {
+                width: 100%;
+                justify-content: center;
+                padding: .85rem 1rem;
+            }
+        }
+    

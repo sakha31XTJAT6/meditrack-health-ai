@@ -1,0 +1,166 @@
+
+        .vital-card {
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-width: 140px;
+        }
+        .vital-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .vital-label {
+            font-size: 10px;
+            color: #94A3B8;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: .04em;
+        }
+        .vital-icon {
+            width: 30px; height: 30px;
+            border-radius: 10px;
+            background: rgba(255,255,255,.05);
+            border: 1px solid rgba(255,255,255,.08);
+            display: flex; align-items: center; justify-content: center;
+            color: #5EEAD4;
+        }
+        .vital-value {
+            margin-top: .75rem;
+            display: flex; align-items: baseline; gap: .25rem;
+        }
+        .vital-value strong {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #fff;
+            letter-spacing: -.02em;
+        }
+        .vital-value span {
+            font-size: 10px;
+            color: #64748B;
+        }
+        .vital-status {
+            margin-top: .5rem;
+            display: inline-flex;
+            align-items: center;
+            gap: .35rem;
+            font-size: 10px;
+            font-weight: 600;
+            padding: .2rem .5rem;
+            border-radius: 99px;
+            background: rgba(94,234,212,.10);
+            border: 1px solid rgba(94,234,212,.22);
+            color: #5EEAD4;
+            align-self: flex-start;
+        }
+        .vital-status.warn {
+            background: rgba(253,186,116,.10);
+            border-color: rgba(253,186,116,.25);
+            color: #FDBA74;
+        }
+
+        .trend-tabs {
+            display: flex; gap: .4rem; overflow-x: auto; scrollbar-width: none;
+            padding-bottom: .25rem;
+        }
+        .trend-tabs::-webkit-scrollbar { display: none; }
+        .trend-tab {
+            flex-shrink: 0;
+            padding: .4rem .8rem;
+            border-radius: 99px;
+            font-size: 11px;
+            font-weight: 600;
+            color: #94A3B8;
+            background: rgba(255,255,255,.04);
+            border: 1px solid rgba(255,255,255,.07);
+            text-decoration: none;
+            transition: all .2s;
+        }
+        .trend-tab.active {
+            background: rgba(94,234,212,.14);
+            color: #5EEAD4;
+            border-color: rgba(94,234,212,.3);
+        }
+
+        .trend-chart {
+            height: 140px;
+            display: flex;
+            align-items: flex-end;
+            gap: .5rem;
+            margin-top: 1rem;
+        }
+        .trend-bar {
+            flex: 1;
+            display: flex; flex-direction: column; align-items: center;
+            gap: .35rem; height: 100%; justify-content: flex-end;
+        }
+        .trend-track {
+            width: 100%; max-width: 24px; height: 100%;
+            background: rgba(255,255,255,.06);
+            border-radius: 99px;
+            position: relative; overflow: hidden;
+            display: flex; align-items: flex-end;
+        }
+        .trend-fill {
+            width: 100%;
+            background: linear-gradient(180deg, #5EEAD4, #14B8A6);
+            border-radius: 99px;
+        }
+        .trend-bar span {
+            font-size: 9px;
+            color: #64748B;
+        }
+        .trend-bar.active span { color: #5EEAD4; font-weight: 600; }
+
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            gap: .75rem;
+            padding: .8rem;
+            border-radius: 16px;
+            background: rgba(255,255,255,.03);
+            border: 1px solid rgba(255,255,255,.06);
+            text-decoration: none;
+        }
+        .timeline-icon {
+            width: 36px; height: 36px;
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+            background: rgba(45,212,191,.12);
+            border: 1px solid rgba(94,234,212,.25);
+            color: #5EEAD4;
+        }
+        .timeline-icon.warn {
+            background: rgba(253,186,116,.12);
+            border-color: rgba(253,186,116,.25);
+            color: #FDBA74;
+        }
+        .timeline-body {
+            flex: 1; min-width: 0;
+        }
+        .timeline-body strong {
+            display: block;
+            font-size: 12.5px;
+            color: #fff;
+            font-weight: 600;
+        }
+        .timeline-body span {
+            font-size: 10.5px;
+            color: #64748B;
+        }
+        .timeline-value {
+            text-align: right;
+        }
+        .timeline-value strong {
+            display: block;
+            font-size: 13px;
+            color: #fff;
+        }
+        .timeline-value span {
+            font-size: 10px;
+            color: #5EEAD4;
+        }
+        .timeline-value span.warn { color: #FDBA74; }
+    

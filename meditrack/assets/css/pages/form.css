@@ -1,0 +1,15 @@
+body { display: flex; justify-content: center; align-items: flex-start; padding: 2rem 1rem; }
+.kartu { width: min(360px, 90vw); display: flex; flex-direction: column; gap: .75rem; padding: 1.25rem; margin: 0 0 1rem; }
+h1 { font-size: 1.2rem; margin: 0; }
+label { display: flex; flex-direction: column; gap: .3rem; font-size: 13px; }
+input, select { padding: .65rem; border-radius: 10px; border: 1px solid #334155; background: #0F172A; color: #fff; font-size: 16px; }
+button { padding: .7rem; border: 0; border-radius: 10px; background: #5EEAD4; color: #0F172A; font-weight: 600; }
+.error { color: #FCA5A5; margin: 0; }
+.wadah { width: min(480px, 100%); }
+.wadah .kartu { width: 100%; }
+textarea, fieldset { border: 1px solid #334155; border-radius: 10px; background: #0F172A; color: #fff; padding: .65rem; font: inherit; font-size: 16px; }
+fieldset { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin: 0 0 .75rem; min-width: 0; }
+fieldset input { min-width: 0; width: 100%; }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.baris { display: flex; justify-content: space-between; align-items: center; gap: .75rem; }
+[hidden] { display: none; }
